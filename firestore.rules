@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Test modu:
+    // Telefon dogrulama, demo magaza, demo urunler ve test siparisleri
+    // istemciden yaziliyor. Uretimde bu kurallari daraltin.
+
+    match /users/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /doors/{doorId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /stores/{storeId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /products/{productId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /orders/{orderId} {
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /accessLogs/{logId} {
+      allow read: if request.auth != null &&
+        (resource.data.userId == request.auth.uid ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+      allow create: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "SecureGate",
+    "slug": "securegate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0D14"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "SecureGate QR ve barkod tarama icin kameraya erisim ister."
+      }
+    },
+    "android": {
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "SecureGate QR ve barkod tarama icin kameraya erisim ister."
+        }
+      ]
+    ]
+  }
+}
